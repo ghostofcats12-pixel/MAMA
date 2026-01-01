@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mom ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: #ff3366;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) scale(1.8); opacity: 0; }
+    }
+
+    /* Center card */
+    .card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        color: white;
+        padding: 40px;
+        width: 70%;
+        max-width: 700px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+        animation: fadeIn 2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translate(-50%, -40%); }
+        to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+
+    .title {
+        font-size: 48px;
+        font-weight: 700;
+        text-shadow: 0 0 20px #fff, 0 0 40px #ff66aa;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 20px #fff, 0 0 40px #ff66aa; }
+        to { text-shadow: 0 0 30px #fff, 0 0 60px #ff3385; }
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 22px;
+        line-height: 1.6;
+        color: #fff;
+    }
+
+    .signature {
+        margin-top: 30px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #ffe6f2;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">🎉 Happy Birthday Mom 🎉</div>
+    <div class="message">
+        You are the heart of our family, the light of our home,<br>
+        and the strongest, kindest woman I know.<br><br>
+        Today is your day — and you deserve all the love in the world.
+    </div>
+    <div class="signature">With all my love, Mohamed ❤️</div>
+</div>
+
+<script>
+    // Create floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "-20px";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
